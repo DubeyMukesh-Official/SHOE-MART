@@ -9,7 +9,7 @@ import Footer from "./Components/Footer";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "./styles/style.css";
+import "./Styles/style.css";
 
 function App() {
   return (

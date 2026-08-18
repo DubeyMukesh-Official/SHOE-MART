@@ -1,0 +1,114 @@
+body {
+   font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.hero-section {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../assets/bg.jpg') center/cover;
+  height: 60vh;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-section h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-section p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.btn-custom {
+  background-color: #ff6b35;
+  border: none;
+  padding: 10px 30px;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn-custom:hover {
+  background-color: #e55a2b;
+  transform: translateY(-2px);
+}
+
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.product-card:hover {
+  transform: translate(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.footer {
+  background-color: #343a40;
+  color: white;
+  padding: 2rem 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.section-title {
+  text-align: center;
+  margin: 3rem 0 2rem;
+  font-size: 2.5rem;
+  color: #333;
+}
+/* ---------- SCROLL OFFSET & CONTACT SPACING ---------- */
+
+/* Ensure any anchor/section scrolls a bit below the sticky navbar.
+   Adjust the value to match your navbar height (80px is typical). */
+:root {
+  --navbar-offset: 80px; /* change if your navbar height is different */
+}
+
+/* Add general scroll offset for all sections */
+section {
+  scroll-margin-top: calc(var(--navbar-offset) + 8px);
+}
+
+/* Extra spacing specifically for contact section */
+#contact {
+  /* This makes sure the contact heading/content sits below the navbar */
+  padding-top: 1.75rem;        /* visual spacing inside the section */
+  margin-top: 0.25rem;         /* small separation from previous element */
+  scroll-margin-top: calc(var(--navbar-offset) + 12px);
+}
+
+/* Optional: make contact form area visually roomy on mobile too */
+@media (max-width: 576px) {
+  #contact {
+    padding-top: 2.5rem;
+    scroll-margin-top: calc(var(--navbar-offset) + 18px);
+  }
+}
+.btn-custom {
+  background-color: #007bff; /* blue */
+  color: #fff;
+  border: none;
+  padding: 10px 0;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-custom:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+

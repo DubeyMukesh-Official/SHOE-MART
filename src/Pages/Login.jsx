@@ -4,7 +4,8 @@ import { Link, useNavigate } from "react-router-dom";
 export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+
+  const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState("");
 
   const navigate = useNavigate();
@@ -12,24 +13,26 @@ export default function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // VALIDATIONS
+    const newErrors = {};
+
     if (!username.trim()) {
-      setError("Username is required");
+      newErrors.username = "Username is required";
+    }
+
+    if (!password) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+
+    setErrors(newErrors);
+    setSuccess("");
+
+    if (Object.keys(newErrors).length > 0) {
       return;
     }
 
-    if (!password.trim()) {
-      setError("Password is required");
-      return;
-    }
-
-    if (password.length < 4) {
-      setError("Password must be at least 4 characters");
-      return;
-    }
-
-    setError("");
-    setSuccess("Login Successful! Redirecting...");
+    setSuccess("Login successful! Redirecting...");
 
     setTimeout(() => {
       navigate("/");
@@ -37,42 +40,84 @@ export default function Login() {
   };
 
   return (
-    <div className="vh-100 d-flex justify-content-center align-items-center bg-light">
-      <div className="shadow p-4 rounded bg-white" style={{ width: "300px" }}>
-        <h3 className="text-center mb-4">Login</h3>
+    <div className="auth-page">
+      <div className="auth-container">
 
-        {error && <p className="text-danger text-center">{error}</p>}
-        {success && <p className="text-success text-center">{success}</p>}
+        <div className="auth-header">
+          <div className="auth-icon">👟</div>
 
-        <form onSubmit={handleLogin}>
-          <div className="mb-3">
-            <label className="form-label">Username:</label>
+          <h1>Welcome Back</h1>
+
+          <p>Login to continue to ShoeMart</p>
+        </div>
+
+        {success && (
+          <div className="success-message">
+            {success}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} noValidate>
+
+          {/* Username */}
+          <div className="auth-field">
+            <label htmlFor="loginUsername">
+              Username
+            </label>
+
             <input
+              id="loginUsername"
               type="text"
-              className="form-control"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              className={errors.username ? "input-error" : ""}
             />
+
+            {errors.username && (
+              <small className="error-message">
+                {errors.username}
+              </small>
+            )}
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Password:</label>
+          {/* Password */}
+          <div className="auth-field">
+            <label htmlFor="loginPassword">
+              Password
+            </label>
+
             <input
+              id="loginPassword"
               type="password"
-              className="form-control"
               placeholder="Enter password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className={errors.password ? "input-error" : ""}
             />
+
+            {errors.password && (
+              <small className="error-message">
+                {errors.password}
+              </small>
+            )}
           </div>
 
-          <button className="btn btn-primary w-100">Login</button>
-{/* 
-          <p className="mt-3 text-center">
-            Not a User? <Link to="/register">Register</Link>
-          </p> */}
+          <button type="submit" className="auth-button">
+            Login
+          </button>
+
         </form>
+
+        <div className="auth-divider">
+          <span>OR</span>
+        </div>
+
+        <p className="auth-footer">
+          Don't have an account?{" "}
+          <Link to="/register">Register</Link>
+        </p>
+
       </div>
     </div>
   );

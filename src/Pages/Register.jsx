@@ -7,48 +7,52 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [success, setSuccess] = useState("");
 
   const navigate = useNavigate();
 
   const handleRegister = (e) => {
     e.preventDefault();
-// 
-    // VALIDATIONS
+
+    const newErrors = {};
+
+    // Username
     if (!username.trim()) {
-      setError("Username is required");
-      return;
+      newErrors.username = "Username is required";
+    } else if (username.trim().length < 3) {
+      newErrors.username = "Username must be at least 3 characters";
     }
 
+    // Email
     if (!email.trim()) {
-      setError("Email is required");
+      newErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = "Enter a valid email address";
+    }
+
+    // Password
+    if (!password) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+
+    // Confirm password
+    if (!confirmPassword) {
+      newErrors.confirmPassword = "Please confirm your password";
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    setErrors(newErrors);
+    setSuccess("");
+
+    if (Object.keys(newErrors).length > 0) {
       return;
     }
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      setError("Enter a valid email address");
-      return;
-    }
-
-    if (!password.trim()) {
-      setError("Password is required");
-      return;
-    }
-
-    if (password.length < 4) {
-      setError("Password must be at least 4 characters");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
-
-    setError("");
-    setSuccess("Account Created! Redirecting to Login...");
+    setSuccess("Account created successfully!");
 
     setTimeout(() => {
       navigate("/login");
@@ -56,64 +60,120 @@ export default function Register() {
   };
 
   return (
-    <div className="vh-100 d-flex justify-content-center align-items-center bg-light">
-      <div className="shadow p-4 rounded bg-white" style={{ width: "300px" }}>
-        <h3 className="text-center mb-4">Registration</h3>
+    <div className="auth-page">
+      <div className="auth-container">
 
-        {error && <p className="text-danger text-center">{error}</p>}
-        {success && <p className="text-success text-center">{success}</p>}
+        <div className="auth-header">
+          <div className="auth-icon">👟</div>
+          <h1>Create Account</h1>
+          <p>Register to get started with ShoeMart</p>
+        </div>
 
-        <form onSubmit={handleRegister}>
-          <div className="mb-3">
-            <label className="form-label">Username:</label>
+        {success && (
+          <div className="success-message">
+            {success}
+          </div>
+        )}
+
+        <form onSubmit={handleRegister} noValidate>
+
+          {/* Username */}
+          <div className="auth-field">
+            <label htmlFor="username">Username</label>
+
             <input
+              id="username"
               type="text"
-              className="form-control"
               placeholder="Enter username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
+              className={errors.username ? "input-error" : ""}
             />
+
+            {errors.username && (
+              <small className="error-message">
+                {errors.username}
+              </small>
+            )}
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Email Id:</label>
+          {/* Email */}
+          <div className="auth-field">
+            <label htmlFor="email">Email Address</label>
+
             <input
+              id="email"
               type="email"
-              className="form-control"
-              placeholder="Enter valid email"
+              placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              className={errors.email ? "input-error" : ""}
             />
+
+            {errors.email && (
+              <small className="error-message">
+                {errors.email}
+              </small>
+            )}
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Password:</label>
+          {/* Password */}
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+
             <input
+              id="password"
               type="password"
-              className="form-control"
-              placeholder="Enter password"
+              placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              className={errors.password ? "input-error" : ""}
             />
+
+            {errors.password && (
+              <small className="error-message">
+                {errors.password}
+              </small>
+            )}
           </div>
 
-          <div className="mb-3">
-            <label className="form-label">Confirm Password:</label>
+          {/* Confirm Password */}
+          <div className="auth-field">
+            <label htmlFor="confirmPassword">
+              Confirm Password
+            </label>
+
             <input
+              id="confirmPassword"
               type="password"
-              className="form-control"
-              placeholder="Confirm password"
+              placeholder="Confirm your password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              className={errors.confirmPassword ? "input-error" : ""}
             />
+
+            {errors.confirmPassword && (
+              <small className="error-message">
+                {errors.confirmPassword}
+              </small>
+            )}
           </div>
 
-          <button className="btn btn-primary w-100">Register</button>
+          <button type="submit" className="auth-button">
+            Create Account
+          </button>
 
-          <p className="mt-3 text-center">
-            Already User? <Link to="/login">Login</Link>
-          </p>
         </form>
+
+        <div className="auth-divider">
+          <span>OR</span>
+        </div>
+
+        <p className="auth-footer">
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
+        </p>
+
       </div>
     </div>
   );

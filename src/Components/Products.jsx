@@ -1,41 +1,38 @@
 import React from "react";
-import product1 from "../assets/product 1.jpg";
-import product2 from "../assets/product 2.jpg";
-import product3 from "../assets/product 3.jpg";
-import product4 from "../assets/product 4.jpg";
-import "../Styles/style.css"; // ✅ make sure this line exists
+import { Link } from "react-router-dom";
+import Product from "./Product";
+import products from "../Data/products";
 
 export default function Products() {
-  const products = [
-    { img: product1, title: "Classic Sneakers", price: "₹12000" },
-    { img: product2, title: "Leather Sneakers", price: "₹10000" },
-    { img: product3, title: "Running Sneakers", price: "₹15000" },
-    { img: product4, title: "High Top Sneakers", price: "₹5000" },
-  ];
+  const featuredProducts = products.slice(0, 4);
 
   return (
-    <section id="products" className="py-5 bg-light">
+    <section id="products" className="featured-section">
       <div className="container">
-        <h2 className="text-center mb-5">Featured Shoes</h2>
-        <div className="row">
-          {products.map((p, i) => (
-            <div className="col-md-3 mb-4 d-flex" key={i}>
-              <div className="card product-card shadow-sm w-100">
-                <img
-                  src={p.img}
-                  className="card-img-top product-img"
-                  alt={p.title}
-                />
-                <div className="card-body text-center d-flex flex-column justify-content-between">
-                  <div>
-                    <h5>{p.title}</h5>
-                    <p>{p.price}</p>
-                  </div>
-                  <button className="btn btn-primary w-100 mt-3" >Add to Cart</button>
-                </div>
-              </div>
+        <div className="section-heading">
+          <span>OUR COLLECTION</span>
+          <h2>Featured Shoes</h2>
+          <p>
+            Discover some of our most popular shoes for every style and
+            occasion.
+          </p>
+        </div>
+
+        <div className="row g-4">
+          {featuredProducts.map((product) => (
+            <div
+              className="col-12 col-sm-6 col-lg-3"
+              key={product.id}
+            >
+              <Product product={product} />
             </div>
           ))}
+        </div>
+
+        <div className="featured-button-wrapper">
+          <Link to="/products" className="btn btn-warning shop-all-btn">
+            View All Shoes
+          </Link>
         </div>
       </div>
     </section>

@@ -1,44 +1,114 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import logo from "../assets/logo.jpg";
+import logo from "../assets/logo.png";
 
 export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-      <div className="container">
-        <Link className="navbar-brand d-flex align-items-center" to="/">
-          <img src={logo} alt="ShoeMart Logo" width="40" height="40" className="me-2 rounded-circle" />
-          ShoeMart
+    <nav className="shoe-navbar">
+      <div className="navbar-container">
+
+        {/* ================= LOGO ================= */}
+        <Link to="/" className="shoe-brand" onClick={closeMenu}>
+          <div className="logo-box">
+            <img
+              src={logo}
+              alt="ShoeMart"
+              className="shoe-logo"
+            />
+          </div>
+
+          <div className="brand-text">
+            <span className="brand-name">ShoeMart</span>
+            <span className="brand-tagline">STEP INTO STYLE</span>
+          </div>
         </Link>
 
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-          <span className="navbar-toggler-icon"></span>
+        {/* ================= MOBILE BUTTON ================= */}
+        <button
+          type="button"
+          className={`navbar-toggle ${menuOpen ? "active" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
 
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <Link className="nav-link" to="/">Home</Link>
-            </li>
+        {/* ================= NAVIGATION ================= */}
+        <div className={`navbar-menu ${menuOpen ? "show" : ""}`}>
+          <div className="navbar-links">
 
-            <li>
-              <Link className="nav-link" to="/">Products</Link>
-            </li>
+            <NavLink
+              to="/"
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                `navbar-link ${isActive ? "active" : ""}`
+              }
+            >
+              Home
+            </NavLink>
 
-            <li className="nav-item">
-              <HashLink smooth className="nav-link" to="/#about">About</HashLink>
-            </li>
+            <NavLink
+              to="/products"
+              onClick={closeMenu}
+              className={({ isActive }) =>
+                `navbar-link ${isActive ? "active" : ""}`
+              }
+            >
+              Products
+            </NavLink>
 
-            <li className="nav-item">
-              <HashLink smooth className="nav-link" to="/#contact">Contact</HashLink>
-            </li>
+            <HashLink
+              smooth
+              to="/#about"
+              onClick={closeMenu}
+              className="navbar-link"
+            >
+              About
+            </HashLink>
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/login">Login</Link>
-            </li>
-          </ul>
+            <HashLink
+              smooth
+              to="/#contact"
+              onClick={closeMenu}
+              className="navbar-link"
+            >
+              Contact
+            </HashLink>
+
+          </div>
+
+          {/* ================= AUTH BUTTONS ================= */}
+          <div className="navbar-actions">
+
+            <Link
+              to="/login"
+              onClick={closeMenu}
+              className="login-link"
+            >
+              Login
+            </Link>
+
+            <Link
+              to="/register"
+              onClick={closeMenu}
+              className="register-button"
+            >
+              Register
+              <span className="register-arrow">→</span>
+            </Link>
+
+          </div>
         </div>
+
       </div>
     </nav>
   );
